@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jackaroo King – Premium Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c8973a;
+  --gold2: #f0c060;
+  --gold3: #ffe090;
+  --bg: #07060f;
+  --surface: #100f1e;
+  --surface2: #17162a;
+  --surface3: #1e1c35;
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(200,151,58,0.35);
+  --green: #22d47a;
+  --red: #e84050;
+  --blue: #4080f0;
+  --purple: #9040f0;
+  --text: #f0eeff;
+  --text2: #9090b0;
+  --text3: #5a5a7a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── PARTICLE CANVAS ─── */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ─── LAYOUT ─── */
+.wrapper{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px 60px;}
+
+/* ─── TOP NAV ─── */
+.top-nav{
+  display:flex;gap:8px;padding:18px 20px;
+  background:rgba(7,6,15,0.85);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+  width:100%;justify-content:center;
+}
+.nav-btn{
+  padding:9px 22px;border-radius:24px;
+  border:1.5px solid var(--border-gold);
+  background:transparent;color:var(--gold);
+  font-family:'Poppins',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .3s;letter-spacing:.3px;
+  position:relative;overflow:hidden;
+}
+.nav-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  opacity:0;transition:opacity .3s;
+}
+.nav-btn span{position:relative;z-index:1;}
+.nav-btn.active::before{opacity:1;}
+.nav-btn.active{color:#07060f;border-color:transparent;font-weight:700;}
+
+/* ─── PHONE ─── */
+.phone-wrap{display:flex;gap:40px;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding-top:20px;}
+.phone-unit{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.phone-label{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+
+.phone{
+  width:360px;
+  background:var(--surface);
+  border-radius:44px;
+  border:2px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.8),
+    0 0 0 1px rgba(255,255,255,0.03),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 60px rgba(200,151,58,0.06);
+  position:relative;
+}
+.phone-notch{
+  width:100px;height:28px;
+  background:var(--bg);
+  border-radius:0 0 18px 18px;
+  margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.notch-cam{width:8px;height:8px;border-radius:50%;background:#1a1a2a;border:1px solid #2a2a3a;}
+.notch-speaker{width:40px;height:4px;border-radius:2px;background:#1a1a2a;}
+
+/* ─── STATUS BAR ─── */
+.status-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 20px 4px;font-size:11px;color:var(--text3);font-weight:600;
+}
+
+/* ─── SCREEN ─── */
+.screen{display:none;overflow-y:auto;max-height:740px;scrollbar-width:none;}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{display:block;}
+
+/* ─── SHIMMER ─── */
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.shimmer{
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.06) 50%,transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 3s infinite;
+}
+
+/* ════════════════════════════════
+   HOME SCREEN
+════════════════════════════════ */
+.home-bg{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(80,40,160,0.35) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 20%,rgba(200,151,58,0.12) 0%,transparent 60%),
+    var(--surface);
+  padding:0 0 16px;
+}
+
+/* Header */
+.home-header{padding:0 16px 14px;}
+.home-top{display:flex;justify-content:space-between;align-items:center;padding:10px 0 14px;}
+.avatar-row{display:flex;align-items:center;gap:10px;}
+.avatar-ring{
+  width:46px;height:46px;border-radius:50%;
+  background:conic-gradient(var(--gold) 0% 70%,rgba(200,151,58,0.15) 70% 100%);
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#c8973a,#f0c060);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#07060f;
+  border:2px solid var(--surface);
+  animation:spin 8s linear infinite reverse;
+}
+.user-info .name{font-size:14px;font-weight:700;line-height:1.2;}
+.user-info .level{
+  font-size:11px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-weight:700;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;transition:all .2s;
+}
+.icon-btn:hover{background:rgba(255,255,255,0.1);}
+.notif-dot{
+  position:absolute;top:5px;right:5px;
+  width:8px;height:8px;background:var(--red);
+  border-radius:50%;border:2px solid var(--surface);
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* Currency pills */
+.currency-bar{display:flex;gap:8px;margin-bottom:10px;}
+.currency-pill{
+  flex:1;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:14px;padding:8px 10px;
+  display:flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.currency-pill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.03),transparent);
+}
+.c-icon{font-size:18px;filter:drop-shadow(0 0 6px currentColor);}
+.c-val{font-size:14px;font-weight:800;}
+.c-lbl{font-size:9px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.c-add{
+  margin-left:auto;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;color:#07060f;font-size:15px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(200,151,58,0.4);
+  transition:transform .2s;
+}
+.c-add:hover{transform:scale(1.15);}
+
+/* XP */
+.xp-wrap{padding:0 16px 14px;}
+.xp-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:5px;font-weight:600;}
+.xp-track{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.xp-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold3));
+  border-radius:3px;
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 10px rgba(200,151,58,0.5);
+}
+
+/* Banner */
+.reward-banner{
+  margin:0 16px 4px;
+  background:linear-gradient(135deg,rgba(80,40,160,0.3),rgba(40,20,80,0.4));
+  border:1px solid rgba(120,80,220,0.3);
+  border-radius:18px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.reward-banner::before{
+  content:'';position:absolute;top:-50%;right:-20px;
+  width:100px;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);
+  animation:sweep 4s infinite;
+}
+@keyframes sweep{0%{transform:translateX(-200%)}100%{transform:translateX(200%)}}
+.r-icon{font-size:34px;filter:drop-shadow(0 0 10px rgba(200,151,58,0.6));animation:bob 2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.r-title{font-size:13px;font-weight:700;}
+.r-sub{font-size:11px;color:var(--text2);}
+.claim-btn{
+  margin-left:auto;padding:8px 16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:12px;
+  color:#07060f;font-size:12px;font-weight:800;
+  cursor:pointer;white-space:nowrap;font-family:'Poppins',sans-serif;
+  box-shadow:0 4px 16px rgba(200,151,58,0.4);
+  transition:all .2s;
+}
+.claim-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(200,151,58,0.6);}
+
+/* Section */
+.section{padding:12px 16px 0;}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+}
+.sec-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.sec-more{font-size:11px;color:var(--text3);font-weight:600;cursor:pointer;transition:color .2s;}
+.sec-more:hover{color:var(--gold);}
+
+/* Game cards */
+.games-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.games-scroll::-webkit-scrollbar{display:none;}
+.g-card{
+  min-width:108px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--border);cursor:pointer;
+  transition:all .3s;position:relative;
+  background:var(--surface2);
+}
+.g-card:hover{transform:translateY(-5px) scale(1.02);border-color:var(--border-gold);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 20px rgba(200,151,58,0.15);}
+.g-thumb{
+  height:80px;display:flex;align-items:center;justify-content:center;
+  font-size:38px;position:relative;
+}
+.g-card.c1 .g-thumb{background:linear-gradient(135deg,#1a0535,#4a1090);}
+.g-card.c2 .g-thumb{background:linear-gradient(135deg,#031535,#0a3a8a);}
+.g-card.c3 .g-thumb{background:linear-gradient(135deg,#031a09,#0a4a1a);}
+.g-card.c4 .g-thumb{background:linear-gradient(135deg,#200805,#601510);}
+.g-card.c5 .g-thumb{background:linear-gradient(135deg,#0d1535,#1a2a7a);}
+.g-badge{
+  position:absolute;top:6px;right:6px;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);
+  border-radius:6px;padding:2px 6px;font-size:9px;font-weight:700;color:#fff;
+}
+.g-badge.hot{background:rgba(232,64,80,0.7);}
+.g-badge.new{background:rgba(34,212,122,0.7);}
+.g-info{padding:8px 10px;}
+.g-name{font-size:11px;font-weight:700;}
+.g-online{font-size:10px;color:var(--text2);display:flex;align-items:center;gap:4px;margin-top:2px;}
+.dot-green{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse-dot 2s infinite;}
+
+/* Tournament card */
+.tour-card{
+  margin:12px 16px 0;
+  background:linear-gradient(135deg,rgba(228,64,0,0.15),rgba(180,20,0,0.1));
+  border:1px solid rgba(228,100,0,0.3);
+  border-radius:18px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.tour-card::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);animation:sweep 3s infinite;}
+.tour-trophy{font-size:30px;animation:bob 2s ease-in-out infinite;}
+.tour-title{font-size:13px;font-weight:700;}
+.tour-sub{font-size:10px;color:var(--text2);}
+.tour-prize{
+  margin-left:auto;text-align:right;
+}
+.prize-val{font-size:14px;font-weight:800;color:var(--gold);}
+.prize-lbl{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;}
+.live-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(232,64,80,0.2);border:1px solid rgba(232,64,80,0.4);
+  border-radius:6px;padding:2px 7px;font-size:9px;font-weight:700;color:var(--red);
+}
+.live-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse-dot 1.2s infinite;}
+
+/* Friends */
+.friends-row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.friends-row::-webkit-scrollbar{display:none;}
+.f-item{text-align:center;cursor:pointer;}
+.f-ring{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 5px;position:relative;
+}
+.f-ring.online{
+  background:conic-gradient(var(--green) 0% 100%);
+  padding:2px;
+}
+.f-ring.busy{background:conic-gradient(var(--red) 0% 100%);padding:2px;}
+.f-ring.away{background:conic-gradient(#f0a020 0% 100%);padding:2px;}
+.f-av{
+  width:100%;height:100%;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;
+  border:2px solid var(--surface);
+}
+.f-status{
+  position:absolute;bottom:1px;right:1px;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--surface);
+}
+.f-status.online{background:var(--green);}
+.f-status.busy{background:var(--red);}
+.f-name{font-size:9px;color:var(--text2);font-weight:600;white-space:nowrap;}
+.f-game{font-size:9px;color:var(--gold);font-weight:600;}
+
+/* Bottom nav */
+.bottom-nav{
+  display:flex;justify-content:space-around;
+  padding:10px 0 16px;
+  background:rgba(7,6,15,0.9);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  position:sticky;bottom:0;z-index:10;
+}
+.b-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:4px 10px;border-radius:12px;
+  transition:all .2s;position:relative;
+}
+.b-item .b-icon{font-size:21px;transition:transform .3s;}
+.b-item .b-lbl{font-size:9px;color:var(--text3);font-weight:600;transition:color .3s;}
+.b-item.active .b-lbl{color:var(--gold);}
+.b-item.active .b-icon{transform:translateY(-2px);}
+.b-indicator{
+  position:absolute;top:2px;width:4px;height:4px;
+  background:var(--gold);border-radius:50%;
+  opacity:0;transition:opacity .3s;
+}
+.b-item.active .b-indicator{opacity:1;}
+
+/* ════════════════════════════════
+   ROOMS SCREEN
+════════════════════════════════ */
+.rooms-bg{
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%,rgba(0,80,180,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 30% at 80% 10%,rgba(200,151,58,0.1) 0%,transparent 50%),
+    var(--surface);
+  min-height:100%;
+}
+.rooms-top-bar{
+  padding:12px 16px 14px;
+  background:rgba(16,15,30,0.7);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:5;
+}
+.rooms-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.rooms-title{font-size:17px;font-weight:800;}
+.create-btn{
+  padding:7px 16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:12px;
+  color:#07060f;font-size:12px;font-weight:800;
+  cursor:pointer;font-family:'Poppins',sans-serif;
+  box-shadow:0 3px 12px rgba(200,151,58,0.4);
+  transition:all .2s;
+}
+.create-btn:hover{transform:scale(1.05);}
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.f-tab{
+  padding:6px 14px;border-radius:20px;white-space:nowrap;
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:all .2s;
+}
+.f-tab.active{background:rgba(200,151,58,0.15);border-color:var(--border-gold);color:var(--gold);}
+
+/* Stats strip */
+.stats-strip{
+  display:flex;gap:1px;margin:10px 16px;
+  background:var(--border);border-radius:14px;overflow:hidden;
+}
+.stat-cell{
+  flex:1;padding:8px;text-align:center;
+  background:var(--surface2);
+}
+.stat-val{font-size:14px;font-weight:800;color:var(--gold);}
+.stat-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+
+/* Room cards */
+.rooms-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;}
+.r-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:18px;padding:13px 14px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.r-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.r-card.vip-room{border-color:rgba(200,151,58,0.3);background:linear-gradient(135deg,rgba(30,24,50,0.8),rgba(22,20,42,0.8));}
+.r-card.vip-room::before{background:linear-gradient(to bottom,var(--gold),var(--gold2));}
+.r-card.free-room::before{background:var(--green);}
+.r-card.pvt-room::before{background:var(--red);}
+.r-card:hover{transform:translateX(4px);border-color:var(--border-gold);}
+.r-icon{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.r-icon.g1{background:linear-gradient(135deg,#2a0855,#6020b0);}
+.r-icon.g2{background:linear-gradient(135deg,#082050,#1050a0);}
+.r-icon.g3{background:linear-gradient(135deg,#082a10,#108040);}
+.r-icon.g4{background:linear-gradient(135deg,#2a0505,#801010);}
+.r-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.r-tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.r-tag{
+  padding:2px 8px;border-radius:6px;
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
+}
+.tag-vip{background:rgba(200,151,58,0.15);color:var(--gold);}
+.tag-free{background:rgba(34,212,122,0.12);color:var(--green);}
+.tag-pvt{background:rgba(232,64,80,0.12);color:var(--red);}
+.tag-bot{background:rgba(64,128,240,0.12);color:var(--blue);}
+.r-players{font-size:10px;color:var(--text2);font-weight:600;}
+.r-right{text-align:right;flex-shrink:0;}
+.r-fee{font-size:13px;font-weight:800;}
+.r-fee-lbl{font-size:9px;color:var(--text3);margin-bottom:5px;}
+.join-btn{
+  padding:5px 14px;
+  border-radius:10px;border:1px solid;
+  font-size:11px;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:all .2s;
+  background:transparent;
+}
+.join-gold{border-color:rgba(200,151,58,0.5);color:var(--gold);}
+.join-gold:hover{background:rgba(200,151,58,0.15);}
+.join-green{border-color:rgba(34,212,122,0.5);color:var(--green);}
+.join-green:hover{background:rgba(34,212,122,0.1);}
+.join-disabled{border-color:var(--border);color:var(--text3);cursor:not-allowed;}
+
+/* Players avatars row */
+.r-avatars{display:flex;margin-top:4px;}
+.r-mini-av{
+  width:18px;height:18px;border-radius:50%;
+  margin-left:-4px;border:1.5px solid var(--surface2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;
+}
+
+/* ════════════════════════════════
+   GAMEPLAY SCREEN
+════════════════════════════════ */
+.game-bg{
+  background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(20,8,50,1) 0%,rgba(10,8,22,1) 60%);
+  min-height:720px;position:relative;overflow:hidden;
+}
+/* Ambient glow */
+.game-bg::before{
+  content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(100,40,220,0.25),transparent 70%);
+  pointer-events:none;
+}
+.game-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 14px 10px;
+  background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  position:relative;z-index:5;
+}
+.g-title{
+  font-size:15px;font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.g-top-coins{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(200,151,58,0.1);
+  border:1px solid var(--border-gold);
+  border-radius:10px;padding:4px 10px;
+  font-size:12px;font-weight:700;color:var(--gold);
+}
+.g-btn{
+  width:30px;height:30px;border-radius:9px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid var(--border);
+  color:var(--text);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.g-btn:hover{background:rgba(255,255,255,0.12);}
+
+/* Players */
+.game-body{padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;}
+.opp-row{display:flex;gap:8px;width:100%;}
+.p-slot{
+  flex:1;border-radius:16px;padding:8px 10px;
+  display:flex;align-items:center;gap:8px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);
+  position:relative;overflow:hidden;transition:all .3s;
+}
+.p-slot.my-slot{border-color:rgba(200,151,58,0.4);background:rgba(200,151,58,0.06);}
+.p-slot.my-slot::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(200,151,58,0.04),transparent);
+  animation:sweep 3s infinite;
+}
+.p-slot.turn{
+  border-color:rgba(200,151,58,0.6);
+  box-shadow:0 0 16px rgba(200,151,58,0.2),inset 0 0 16px rgba(200,151,58,0.05);
+}
+.p-av2{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;flex-shrink:0;
+  position:relative;
+}
+.p-av2.c-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#07060f;}
+.p-av2.c-blue{background:linear-gradient(135deg,#1a4a9a,#3060c0);color:#fff;}
+.p-av2.c-red{background:linear-gradient(135deg,#8a1a1a,#c03030);color:#fff;}
+.p-av2.c-purple{background:linear-gradient(135deg,#4a1a8a,#7030c0);color:#fff;}
+.p-turn-ring{
+  position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid var(--gold);
+  animation:turn-ring 1.5s ease-in-out infinite;
+  opacity:0;
+}
+.p-slot.turn .p-turn-ring{opacity:1;}
+@keyframes turn-ring{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.1)}}
+.p-info .p-name2{font-size:11px;font-weight:700;}
+.p-info .p-cards2{font-size:9px;color:var(--text2);}
+.p-slot.opp-slot{flex-direction:row-reverse;}
+.p-slot.opp-slot .p-info{text-align:right;}
+
+/* Timer */
+.turn-arc{
+  margin-left:auto;width:30px;height:30px;position:relative;flex-shrink:0;
+}
+.turn-arc svg{transform:rotate(-90deg);}
+.arc-track{fill:none;stroke:rgba(255,255,255,0.08);stroke-width:3;}
+.arc-fill{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:75.4;stroke-dashoffset:0;
+  animation:arc-drain 15s linear forwards;}
+@keyframes arc-drain{from{stroke-dashoffset:0}to{stroke-dashoffset:75.4}}
+.arc-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;color:var(--gold);
+}
+
+/* Table */
+.table-wrap{
+  width:310px;height:230px;position:relative;
+}
+.felt-table{
+  width:100%;height:100%;border-radius:28px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%,#1a5a2a 0%,#0e3518 50%,#091f10 100%);
+  border:3px solid;
+  border-color:rgba(200,151,58,0.3) rgba(200,151,58,0.5) rgba(200,151,58,0.3) rgba(200,151,58,0.5);
+  box-shadow:
+    0 0 40px rgba(200,151,58,0.1),
+    inset 0 0 60px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(20,80,30,0.3);
+  position:relative;overflow:hidden;
+}
+/* Felt texture */
+.felt-table::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,0.008) 0px,rgba(255,255,255,0.008) 1px,transparent 1px,transparent 8px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,0.008) 0px,rgba(255,255,255,0.008) 1px,transparent 1px,transparent 8px);
+  border-radius:26px;
+}
+/* Table shine */
+.felt-table::after{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:40%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.05),transparent 70%);
+  border-radius:0 0 50% 50%;
+}
+.table-logo2{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:rgba(200,151,58,0.2);
+  letter-spacing:3px;text-transform:uppercase;
+}
+/* Cards on table */
+.dealt-cards{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);
+  display:flex;
+}
+.d-card{
+  width:34px;height:48px;border-radius:7px;
+  box-shadow:0 4px 12px rgba(0,0,0,.6);
+  margin-left:-7px;position:relative;
+  transition:transform .2s;cursor:pointer;
+}
+.d-card:hover{transform:translateY(-6px);}
+.d-card.face{
+  background:linear-gradient(145deg,#fff,#f5f5f5);
+  border:1px solid #ddd;
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding:3px 4px;
+}
+.d-card.back{
+  background:linear-gradient(145deg,#1a2a7a,#0d1850);
+  border:1px solid rgba(255,255,255,0.1);
+  overflow:hidden;
+}
+.d-card.back::before{
+  content:'';position:absolute;inset:3px;
+  border:1px solid rgba(255,255,255,0.1);border-radius:4px;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,0.03) 0px,rgba(255,255,255,0.03) 2px,transparent 2px,transparent 8px);
+}
+.d-val{font-size:11px;font-weight:900;line-height:1;}
+.d-suit{font-size:10px;line-height:1;}
+.d-card.r .d-val,.d-card.r .d-suit{color:#cc1a1a;}
+.d-card.b .d-val,.d-card.b .d-suit{color:#111;}
+.pot-chip{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);
+  border:1px solid var(--border-gold);border-radius:12px;
+  padding:4px 12px;font-size:11px;font-weight:800;color:var(--gold);
+  white-space:nowrap;display:flex;align-items:center;gap:5px;
+}
+
+/* My hand */
+.hand-area{width:100%;position:relative;height:88px;}
+.h-card{
+  width:50px;height:72px;border-radius:9px;
+  background:linear-gradient(145deg,#fff,#f8f8f8);
+  border:1px solid #ddd;
+  display:flex;flex-direction:column;align-items:flex-start;padding:4px 5px;
+  box-shadow:0 6px 16px rgba(0,0,0,.6);
+  position:absolute;cursor:pointer;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  user-select:none;
+}
+.h-card:hover,.h-card.sel{transform:translateY(-14px) !important;z-index:10 !important;}
+.h-card.sel{
+  border-color:var(--gold);
+  box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 20px rgba(200,151,58,0.5);
+}
+.h-val{font-size:14px;font-weight:900;line-height:1;}
+.h-suit{font-size:12px;line-height:1;}
+.h-card.hr .h-val,.h-card.hr .h-suit{color:#cc1a1a;}
+.h-card.hb .h-val,.h-card.hb .h-suit{color:#111;}
+.h-center-suit{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:22px;opacity:0.4;
+}
+
+/* Actions */
+.action-row2{display:flex;gap:8px;padding:0 12px;width:100%;}
+.a-btn{
+  flex:1;padding:11px 8px;border-radius:14px;border:none;
+  font-size:12px;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:all .2s;
+  letter-spacing:.3px;
+}
+.a-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#07060f;
+  box-shadow:0 4px 16px rgba(200,151,58,0.4);
+}
+.a-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,151,58,0.5);}
+.a-secondary{
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border) !important;
+  color:var(--text2);
+}
+.a-secondary:hover{background:rgba(255,255,255,0.1);}
+.a-gift{
+  background:linear-gradient(135deg,rgba(80,0,160,0.4),rgba(140,0,240,0.3));
+  border:1px solid rgba(140,80,240,0.3) !important;
+  color:#c080f0;
+}
+
+/* Chat bar */
+.chat-bar{
+  margin:0 12px;width:calc(100% - 24px);
+  background:rgba(0,0,0,0.4);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:14px;
+  padding:8px 12px;display:flex;gap:8px;align-items:center;
+}
+.chat-text{font-size:10px;color:var(--text2);flex:1;}
+.chat-text strong{color:var(--gold);font-weight:700;}
+.emoji-row2{display:flex;gap:5px;}
+.em-btn{font-size:17px;cursor:pointer;transition:transform .2s;line-height:1;}
+.em-btn:hover{transform:scale(1.3);}
+
+/* Floating gift */
+@keyframes float-up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(0.8)}}
+.float-gift{
+  position:absolute;right:14px;top:60px;
+  background:linear-gradient(135deg,rgba(100,0,200,0.6),rgba(60,0,120,0.5));
+  border:1px solid rgba(160,80,255,0.4);
+  border-radius:16px;padding:8px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  animation:float-up 3s ease-in forwards;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 20px rgba(100,0,200,0.3);
+}
+.fg-icon{font-size:26px;}
+.fg-txt{font-size:9px;color:#c080f0;font-weight:700;}
+
+/* ─── PROFILE SCREEN (bonus) ─── */
+.profile-bg{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(200,151,58,0.15) 0%,transparent 60%),
+    var(--surface);
+  min-height:720px;
+}
+.profile-cover{
+  height:120px;
+  background:linear-gradient(135deg,#2a1060,#060412,#0a2060);
+  position:relative;overflow:hidden;
+}
+.profile-cover::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 20% 50%,rgba(200,151,58,0.2) 0%,transparent 50%),
+    radial-gradient(circle at 80% 50%,rgba(80,40,200,0.3) 0%,transparent 50%);
+}
+.cover-stars{position:absolute;inset:0;}
+.cover-star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.6}50%{opacity:1;transform:scale(1.5)}}
+.profile-av-wrap{
+  position:relative;width:76px;height:76px;
+  margin:-38px auto 0;z-index:2;
+}
+.profile-av{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:900;color:#07060f;
+  border:3px solid var(--surface);
+  box-shadow:0 0 20px rgba(200,151,58,0.5);
+}
+.profile-crown{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  font-size:20px;animation:bob 2s ease-in-out infinite;
+}
+.p-name3{text-align:center;font-size:17px;font-weight:800;margin:10px 0 2px;}
+.p-tag{text-align:center;font-size:11px;color:var(--text2);}
+.p-badges{display:flex;justify-content:center;gap:6px;margin:8px 0 14px;flex-wrap:wrap;}
+.badge-pill{
+  padding:3px 10px;border-radius:8px;
+  font-size:10px;font-weight:700;
+}
+.badge-pill.diamond{background:rgba(100,200,255,0.15);color:#60d0ff;border:1px solid rgba(100,200,255,0.2);}
+.badge-pill.veteran{background:rgba(200,151,58,0.15);color:var(--gold);border:1px solid var(--border-gold);}
+.badge-pill.champion{background:rgba(220,80,220,0.15);color:#e060e0;border:1px solid rgba(220,80,220,0.2);}
+
+/* Stats */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:8px;padding:0 16px 14px;
+}
+.stat-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;padding:12px 8px;text-align:center;
+}
+.sb-val{font-size:16px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sb-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:2px;}
+
+/* Achievements */
+.ach-row{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none;}
+.ach-row::-webkit-scrollbar{display:none;}
+.ach-item{
+  min-width:76px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;
+  transition:all .2s;
+}
+.ach-item:hover{transform:translateY(-3px);border-color:var(--border-gold);}
+.ach-icon{font-size:26px;margin-bottom:4px;filter:drop-shadow(0 0 6px rgba(200,151,58,0.4));}
+.ach-name{font-size:9px;color:var(--text2);font-weight:600;}
+.ach-item.locked{opacity:.4;filter:grayscale(1);}
+
+/* ─── Animations ─── */
+@keyframes slide-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.screen.active>*{animation:slide-up .4s ease forwards;}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<div class="top-nav">
+  <button class="nav-btn active" onclick="go('home',this)"><span>🏠 Home</span></button>
+  <button class="nav-btn" onclick="go('rooms',this)"><span>🎮 Rooms</span></button>
+  <button class="nav-btn" onclick="go('game',this)"><span>🃏 Gameplay</span></button>
+  <button class="nav-btn" onclick="go('profile',this)"><span>👤 Profile</span></button>
+</div>
+
+<div class="wrapper">
+<div class="phone-wrap">
+<div class="phone-unit">
+  <div class="phone">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-speaker"></div><div class="notch-cam"></div></div>
+
+    <!-- ═══ HOME ═══ -->
+    <div class="screen active" id="s-home">
+      <div class="home-bg">
+        <div class="home-header">
+          <div class="status-bar"><span>9:41</span><span style="display:flex;gap:5px;align-items:center">📶 WiFi <span style="font-size:14px">🔋</span></span></div>
+          <div class="home-top">
+            <div class="avatar-row">
+              <div class="avatar-ring"><div class="avatar">A</div></div>
+              <div class="user-info">
+                <div class="name">Ahmed Al-Rashid</div>
+                <div class="level">⭐ Level 24 · Diamond Elite</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+              <button class="icon-btn">⚙️</button>
+            </div>
+          </div>
+          <div class="currency-bar">
+            <div class="currency-pill">
+              <span class="c-icon" style="color:#f0c060">🪙</span>
+              <div><div class="c-val">48,500</div><div class="c-lbl">Coins</div></div>
+              <button class="c-add">+</button>
+            </div>
+            <div class="currency-pill">
+              <span class="c-icon" style="color:#60d0ff">💎</span>
+              <div><div class="c-val">320</div><div class="c-lbl">Gems</div></div>
+              <button class="c-add">+</button>
+            </div>
+            <div class="currency-pill">
+              <span class="c-icon" style="color:#e060e0">🌸</span>
+              <div><div class="c-val">54</div><div class="c-lbl">Flowers</div></div>
+              <button class="c-add">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-labels"><span>Level 24</span><span style="color:var(--gold)">3,800 / 6,100 XP</span></div>
+          <div class="xp-track"><div class="xp-fill" id="xpfill"></div></div>
+        </div>
+      </div>
+
+      <div class="reward-banner">
+        <div class="r-icon">🎁</div>
+        <div><div class="r-title">Day 7 Reward Ready!</div><div class="r-sub">Claim your bonus → 2,000 coins + gem</div></div>
+        <button class="claim-btn">Claim ✨</button>
+      </div>
+
+      <!-- Tournament -->
+      <div class="tour-card">
+        <div class="tour-trophy">🏆</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            <div class="tour-title">Grand Tournament</div>
+            <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="tour-sub">128 players · Finals in 12:45</div>
+        </div>
+        <div class="tour-prize">
+          <div class="prize-val">🪙 50K</div>
+          <div class="prize-lbl">Prize Pool</div>
+        </div>
+      </div>
+
+      <!-- Games -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-title">🎮 Games</div>
+          <div class="sec-more">See all 10 →</div>
+        </div>
+        <div class="games-scroll">
+          <div class="g-card c1"><div class="g-thumb">🃏<span class="g-badge hot">🔥 HOT</span></div><div class="g-info"><div class="g-name">Jackaroo</div><div class="g-online"><span class="dot-green"></span>2,841 online</div></div></div>
+          <div class="g-card c2"><div class="g-thumb">🎲<span class="g-badge">TOP</span></div><div class="g-info"><div class="g-name">Ludo King</div><div class="g-online"><span class="dot-green"></span>1,560 online</div></div></div>
+          <div class="g-card c3"><div class="g-thumb">🀱</div><div class="g-info"><div class="g-name">Domino</div><div class="g-online"><span class="dot-green"></span>983 online</div></div></div>
+          <div class="g-card c4"><div class="g-thumb">🂡<span class="g-badge new">NEW</span></div><div class="g-info"><div class="g-name">Baloot</div><div class="g-online"><span class="dot-green"></span>740 online</div></div></div>
+          <div class="g-card c5"><div class="g-thumb">♟️</div><div class="g-info"><div class="g-name">Chess</div><div class="g-online"><span class="dot-green"></span>512 online</div></div></div>
+        </div>
+      </div>
+
+      <!-- Friends -->
+      <div class="section" style="padding-bottom:14px;">
+        <div class="sec-head">
+          <div class="sec-title">👥 Friends Online</div>
+          <div class="sec-more">12 online</div>
+        </div>
+        <div class="friends-row">
+          <div class="f-item">
+            <div class="f-ring online"><div class="f-av" style="background:linear-gradient(135deg,#8a1a1a,#c03030);color:#fff;">M</div><span class="f-status online"></span></div>
+            <div class="f-name">Mohammed</div><div class="f-game">🃏 Playing</div>
+          </div>
+          <div class="f-item">
+            <div class="f-ring online"><div class="f-av" style="background:linear-gradient(135deg,#1a4a9a,#2060c0);color:#fff;">S</div><span class="f-status online"></span></div>
+            <div class="f-name">Sara</div><div class="f-game">🎲 Playing</div>
+          </div>
+          <div class="f-item">
+            <div class="f-ring busy"><div class="f-av" style="background:linear-gradient(135deg,#4a1a8a,#7030c0);color:#fff;">K</div><span class="f-status busy"></span></div>
+            <div class="f-name">Khalid</div><div class="f-game" style="color:var(--red)">In match</div>
+          </div>
+          <div class="f-item">
+            <div class="f-ring online"><div class="f-av" style="background:linear-gradient(135deg,#0a3a1a,#108040);color:#fff;">F</div><span class="f-status online"></span></div>
+            <div class="f-name">Fatima</div><div class="f-game">🀱 Playing</div>
+          </div>
+          <div class="f-item">
+            <div class="f-ring away"><div class="f-av" style="background:linear-gradient(135deg,#3a2a0a,#806020);color:#fff;">R</div></div>
+            <div class="f-name">Rayan</div><div class="f-game" style="color:#f0a020">Away</div>
+          </div>
+          <div class="f-item">
+            <div class="f-ring" style="background:var(--border);padding:2px"><div class="f-av" style="background:var(--surface3);color:var(--text3);font-size:22px;">+</div></div>
+            <div class="f-name">Invite</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="b-item active"><div class="b-indicator"></div><div class="b-icon">🏠</div><div class="b-lbl">Home</div></div>
+        <div class="b-item"><div class="b-icon">🎮</div><div class="b-lbl">Games</div></div>
+        <div class="b-item"><div class="b-icon">🏆</div><div class="b-lbl">Ranks</div></div>
+        <div class="b-item"><div class="b-icon">💬</div><div class="b-lbl">Chat</div></div>
+        <div class="b-item"><div class="b-icon">👤</div><div class="b-lbl">Profile</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ ROOMS ═══ -->
+    <div class="screen" id="s-rooms">
+      <div class="rooms-bg">
+        <div class="status-bar" style="padding:10px 20px 4px"><span>9:41</span><span>📶 WiFi 🔋</span></div>
+        <div class="rooms-top-bar">
+          <div class="rooms-title-row">
+            <div class="rooms-title">🃏 Jackaroo Rooms</div>
+            <button class="create-btn">+ New Room</button>
+          </div>
+          <div class="filter-row">
+            <button class="f-tab active">All</button>
+            <button class="f-tab">🆓 Free</button>
+            <button class="f-tab">👑 VIP</button>
+            <button class="f-tab">🔒 Private</button>
+            <button class="f-tab">🤖 Bots</button>
+            <button class="f-tab">🏆 Tourney</button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-cell" style="border-radius:14px 0 0 14px"><div class="stat-val">2,841</div><div class="stat-lbl">Online</div></div>
+          <div class="stat-cell"><div class="stat-val">143</div><div class="stat-lbl">Rooms</div></div>
+          <div class="stat-cell" style="border-radius:0 14px 14px 0"><div class="stat-val" style="color:var(--green)">Free</div><div class="stat-lbl">Entry</div></div>
+        </div>
+
+        <!-- Live tournament -->
+        <div style="margin:0 16px 10px">
+          <div class="r-card vip-room" style="border-color:rgba(232,64,80,0.4);background:linear-gradient(135deg,rgba(80,0,20,0.5),rgba(40,0,10,0.4))">
+            <div class="r-icon" style="background:linear-gradient(135deg,#4a0010,#a00030)">🏆</div>
+            <div class="r-info">
+              <div class="r-name" style="color:#ff6080">Grand Finals Tournament</div>
+              <div class="r-tags">
+                <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+                <span class="r-players">128/128 players</span>
+              </div>
+              <div class="r-avatars" style="margin-top:5px">
+                <div class="r-mini-av" style="background:linear-gradient(135deg,#c03030,#e05050)">M</div>
+                <div class="r-mini-av" style="background:linear-gradient(135deg,#2060c0,#4080e0)">S</div>
+                <div class="r-mini-av" style="background:linear-gradient(135deg,#208040,#40a060)">K</div>
+                <div class="r-mini-av" style="background:var(--surface3);color:var(--text3);font-size:8px">+125</div>
+              </div>
+            </div>
+            <div class="r-right">
+              <div class="r-fee" style="color:#ff6080">🏆 50K</div>
+              <div class="r-fee-lbl">Prize</div>
+              <button class="join-btn" style="border-color:rgba(232,64,80,0.5);color:#ff6080">Watch</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rooms-list">
+          <div class="r-card vip-room">
+            <div class="r-icon g1">🃏</div>
+            <div class="r-info" style="flex:1;min-width:0">
+              <div class="r-name">Champions VIP Table</div>
+              <div class="r-tags"><span class="r-tag tag-vip">👑 VIP</span><span class="r-players">3/4 players</span></div>
+              <div class="r-avatars"><div class="r-mini-av" style="background:linear-gradient(135deg,#c03030,#e05050)">M</div><div class="r-mini-av" style="background:linear-gradient(135deg,#2060c0,#4080e0)">S</div><div class="r-mini-av" style="background:linear-gradient(135deg,#4a1a8a,#7030c0)">K</div><div class="r-mini-av" style="background:var(--surface3);color:var(--gold);font-size:8px">1✦</div></div>
+            </div>
+            <div class="r-right"><div class="r-fee" style="color:var(--gold)">🪙 5,000</div><div class="r-fee-lbl">Entry</div><button class="join-btn join-gold">Join</button></div>
+          </div>
+          <div class="r-card free-room">
+            <div class="r-icon g2">🃏</div>
+            <div class="r-info" style="flex:1;min-width:0">
+              <div class="r-name">Beginners Welcome 👋</div>
+              <div class="r-tags"><span class="r-tag tag-free">✓ Free</span><span class="r-tag tag-bot">🤖 Bots OK</span><span class="r-players">2/4</span></div>
+            </div>
+            <div class="r-right"><div class="r-fee" style="color:var(--green)">FREE</div><div class="r-fee-lbl">Entry</div><button class="join-btn join-green">Join</button></div>
+          </div>
+          <div class="r-card pvt-room">
+            <div class="r-icon g3">🃏</div>
+            <div class="r-info" style="flex:1;min-width:0">
+              <div class="r-name">Ahmed's Private Room</div>
+              <div class="r-tags"><span class="r-tag tag-pvt">🔒 Private</span><span class="r-players">1/4</span></div>
+            </div>
+            <div class="r-right"><div class="r-fee" style="color:var(--gold)">🪙 1,000</div><div class="r-fee-lbl">Entry</div><button class="join-btn join-gold">Join</button></div>
+          </div>
+          <div class="r-card vip-room" style="opacity:.6">
+            <div class="r-icon g4">🃏</div>
+            <div class="r-info" style="flex:1;min-width:0">
+              <div class="r-name">Pro League Match</div>
+              <div class="r-tags"><span class="r-tag tag-vip">👑 VIP</span><span class="r-players" style="color:var(--red)">4/4 · Full</span></div>
+            </div>
+            <div class="r-right"><div class="r-fee" style="color:var(--gold)">🪙 10K</div><div class="r-fee-lbl">Entry</div><button class="join-btn join-disabled">Full</button></div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="b-item"><div class="b-icon">🏠</div><div class="b-lbl">Home</div></div>
+          <div class="b-item active"><div class="b-indicator"></div><div class="b-icon">🎮</div><div class="b-lbl">Games</div></div>
+          <div class="b-item"><div class="b-icon">🏆</div><div class="b-lbl">Ranks</div></div>
+          <div class="b-item"><div class="b-icon">💬</div><div class="b-lbl">Chat</div></div>
+          <div class="b-item"><div class="b-icon">👤</div><div class="b-lbl">Profile</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GAMEPLAY ═══ -->
+    <div class="screen" id="s-game">
+      <div class="game-bg">
+        <div class="status-bar" style="background:transparent;padding:8px 20px 4px"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="game-topbar">
+          <div class="g-title">🃏 Jackaroo King</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="g-top-coins">🪙 48,500</div>
+            <button class="g-btn">⚙️</button>
+            <button class="g-btn">✕</button>
+          </div>
+        </div>
+
+        <div class="game-body">
+          <!-- Opponents -->
+          <div class="opp-row">
+            <div class="p-slot opp-slot">
+              <div class="p-av2 c-red"><div class="p-turn-ring"></div>M</div>
+              <div class="p-info"><div class="p-name2">Mohammed</div><div class="p-cards2">🂠🂠🂠 5 cards</div></div>
+            </div>
+            <div class="p-slot opp-slot turn">
+              <div class="p-av2 c-blue"><div class="p-turn-ring"></div>S</div>
+              <div class="p-info"><div class="p-name2">Sara ✦</div><div class="p-cards2">🂠🂠 3 cards</div></div>
+              <div class="turn-arc">
+                <svg width="30" height="30" viewBox="0 0 30 30">
+                  <circle class="arc-track" cx="15" cy="15" r="12"/>
+                  <circle class="arc-fill" cx="15" cy="15" r="12"/>
+                </svg>
+                <div class="arc-num">15</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-wrap">
+            <div class="felt-table">
+              <div class="table-logo2">Jackaroo King</div>
+              <div class="dealt-cards">
+                <div class="d-card face r"><div class="d-val">A</div><div class="d-suit">♥</div></div>
+                <div class="d-card face b"><div class="d-val">K</div><div class="d-suit">♠</div></div>
+                <div class="d-card face r"><div class="d-val">Q</div><div class="d-suit">♦</div></div>
+                <div class="d-card back"></div>
+                <div class="d-card back"></div>
+              </div>
+              <div class="pot-chip">🪙 Pot · 8,000</div>
+            </div>
+            <div class="float-gift">
+              <div class="fg-icon">🌹</div>
+              <div class="fg-txt">Sara sent a gift!</div>
+            </div>
+          </div>
+
+          <!-- My slot -->
+          <div class="p-slot my-slot" style="width:100%">
+            <div class="p-av2 c-gold">A</div>
+            <div class="p-info"><div class="p-name2">You · Ahmed</div><div class="p-cards2" style="color:var(--gold)">Your turn soon · 5 cards</div></div>
+          </div>
+
+          <!-- Hand -->
+          <div class="hand-area">
+            <div class="h-card hr" style="left:16px;transform:rotate(-10deg);z-index:1"><div class="h-val">A</div><div class="h-suit">♥</div><div class="h-center-suit">♥</div></div>
+            <div class="h-card hb" style="left:60px;transform:rotate(-5deg);z-index:2"><div class="h-val">K</div><div class="h-suit">♠</div><div class="h-center-suit">♠</div></div>
+            <div class="h-card hr sel" style="left:106px;transform:rotate(0deg) translateY(-14px);z-index:5"><div class="h-val">Q</div><div class="h-suit">♦</div><div class="h-center-suit">♦</div></div>
+            <div class="h-card hb" style="left:152px;transform:rotate(5deg);z-index:2"><div class="h-val">J</div><div class="h-suit">♣</div><div class="h-center-suit">♣</div></div>
+            <div class="h-card hr" style="left:197px;transform:rotate(10deg);z-index:1"><div class="h-val">10</div><div class="h-suit">♥</div><div class="h-center-suit">♥</div></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-row2">
+            <button class="a-btn a-secondary">Pass</button>
+            <button class="a-btn a-primary">▶ Play Card</button>
+            <button class="a-btn a-gift">🎁 Gift</button>
+          </div>
+
+          <!-- Chat -->
+          <div class="chat-bar">
+            <div class="chat-text"><strong>Mohammed:</strong> Great move! 🔥</div>
+            <div class="emoji-row2">
+              <span class="em-btn">😄</span>
+              <span class="em-btn">👏</span>
+              <span class="em-btn">🔥</span>
+              <span class="em-btn">💬</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROFILE ═══ -->
+    <div class="screen" id="s-profile">
+      <div class="profile-bg">
+        <div class="status-bar" style="padding:10px 20px 4px"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="profile-cover">
+          <div class="cover-stars" id="stars"></div>
+        </div>
+        <div class="profile-av-wrap">
+          <div class="profile-crown">👑</div>
+          <div class="profile-av">A</div>
+        </div>
+        <div class="p-name3">Ahmed Al-Rashid</div>
+        <div class="p-tag">@ahmed_king · Member since 2022</div>
+        <div class="p-badges">
+          <span class="badge-pill diamond">💎 Diamond</span>
+          <span class="badge-pill veteran">⚔️ Veteran</span>
+          <span class="badge-pill champion">🏆 Champion</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="sb-val">1,842</div><div class="sb-lbl">Games</div></div>
+          <div class="stat-box"><div class="sb-val">64%</div><div class="sb-lbl">Win Rate</div></div>
+          <div class="stat-box"><div class="sb-val">#38</div><div class="sb-lbl">Rank</div></div>
+          <div class="stat-box"><div class="sb-val">48.5K</div><div class="sb-lbl">Coins</div></div>
+          <div class="stat-box"><div class="sb-val">320</div><div class="sb-lbl">Gems</div></div>
+          <div class="stat-box"><div class="sb-val">24</div><div class="sb-lbl">Level</div></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><div class="sec-title">🏅 Achievements</div><div class="sec-more">View all</div></div>
+        </div>
+        <div class="ach-row">
+          <div class="ach-item"><div class="ach-icon">🏆</div><div class="ach-name">Champion</div></div>
+          <div class="ach-item"><div class="ach-icon">🔥</div><div class="ach-name">On Fire</div></div>
+          <div class="ach-item"><div class="ach-icon">⚡</div><div class="ach-name">Speed Pro</div></div>
+          <div class="ach-item"><div class="ach-icon">💎</div><div class="ach-name">Diamond</div></div>
+          <div class="ach-item locked"><div class="ach-icon">🌟</div><div class="ach-name">Legend</div></div>
+          <div class="ach-item locked"><div class="ach-icon">👑</div><div class="ach-name">King</div></div>
+        </div>
+
+        <div style="padding:14px 16px;">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:18px;overflow:hidden;">
+            <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:13px;font-weight:700">🕹️ Recent Games</span>
+              <span style="font-size:10px;color:var(--text3)">Last 7 days</span>
+            </div>
+            <div id="recent-games"></div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="b-item"><div class="b-icon">🏠</div><div class="b-lbl">Home</div></div>
+          <div class="b-item"><div class="b-icon">🎮</div><div class="b-lbl">Games</div></div>
+          <div class="b-item"><div class="b-icon">🏆</div><div class="b-lbl">Ranks</div></div>
+          <div class="b-item"><div class="b-icon">💬</div><div class="b-lbl">Chat</div></div>
+          <div class="b-item active"><div class="b-indicator"></div><div class="b-icon">👤</div><div class="b-lbl">Profile</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .phone -->
+</div><!-- .phone-unit -->
+</div><!-- .phone-wrap -->
+</div><!-- .wrapper -->
+
+<script>
+/* ─── PARTICLES ─── */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,stars2=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',resize);
+for(let i=0;i<120;i++){
+  stars2.push({x:Math.random()*9999,y:Math.random()*9999,r:Math.random()*1.2+0.3,o:Math.random()*.5+.1,s:Math.random()*.3+.05});
+}
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  stars2.forEach(s=>{
+    s.o+=s.s*0.02;
+    if(s.o>0.7||s.o<0.1)s.s*=-1;
+    ctx.beginPath();
+    ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,160,80,${s.o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ─── SCREEN SWITCHER ─── */
+function go(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='home')setTimeout(()=>{document.getElementById('xpfill').style.width='62%';},200);
+}
+
+/* ─── XP on load ─── */
+setTimeout(()=>{document.getElementById('xpfill').style.width='62%';},600);
+
+/* ─── PROFILE STARS ─── */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<30;i++){
+  const s=document.createElement('div');
+  s.className='cover-star';
+  const size=Math.random()*2+1;
+  Object.assign(s.style,{width:size+'px',height:size+'px',top:Math.random()*100+'%',left:Math.random()*100+'%',animationDelay:Math.random()*2+'s',animationDuration:(Math.random()*2+1)+'s'});
+  starsEl.appendChild(s);
+}
+
+/* ─── RECENT GAMES ─── */
+const games=[
+  {icon:'🃏',name:'Jackaroo',result:'Win',coins:'+1,200',color:'var(--green)'},
+  {icon:'🎲',name:'Ludo',result:'Win',coins:'+800',color:'var(--green)'},
+  {icon:'🃏',name:'Jackaroo',result:'Loss',coins:'-500',color:'var(--red)'},
+  {icon:'🀱',name:'Domino',result:'Win',coins:'+600',color:'var(--green)'},
+];
+const rg=document.getElementById('recent-games');
+games.forEach((g,i)=>{
+  rg.innerHTML+=`<div style="padding:10px 14px;display:flex;align-items:center;gap:10px;${i<games.length-1?'border-bottom:1px solid var(--border)':''}">
+    <span style="font-size:22px">${g.icon}</span>
+    <div style="flex:1"><div style="font-size:12px;font-weight:700">${g.name}</div><div style="font-size:10px;color:var(--text3)">2h ago</div></div>
+    <div style="text-align:right"><div style="font-size:12px;font-weight:700;color:${g.color}">${g.result}</div><div style="font-size:11px;font-weight:700;color:${g.color}">${g.coins} 🪙</div></div>
+  </div>`;
+});
+
+/* ─── CARD HOVER ─── */
+document.querySelectorAll('.h-card').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.h-card').forEach(x=>x.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+
+/* ─── FILTER TABS ─── */
+document.querySelectorAll('.f-tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.filter-row').querySelectorAll('.f-tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ─── CLAIM BTN ─── */
+document.querySelector('.claim-btn').addEventListener('click',function(){
+  this.textContent='✅ Claimed!';
+  this.style.background='linear-gradient(135deg,var(--green),#40e090)';
+});
+</script>
+</body>
+</html>
